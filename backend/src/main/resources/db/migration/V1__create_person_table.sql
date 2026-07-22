@@ -1,5 +1,0 @@
-CREATE TABLE person (
-    id     BIGSERIAL PRIMARY KEY,
-    name   VARCHAR(150) NOT NULL,
-    email  VARCHAR(150) NOT NULL UNIQUE
-);
