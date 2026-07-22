@@ -9,7 +9,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-// Entidade que representa a tabela "person" no banco
 @Entity
 @Table(name = "person")
 public class Person {

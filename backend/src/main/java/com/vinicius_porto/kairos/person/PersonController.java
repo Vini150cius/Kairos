@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
-// Endpoints REST simples pra criar/listar/buscar/remover Person
 @RestController
 @RequestMapping("/api/people")
 public class PersonController {

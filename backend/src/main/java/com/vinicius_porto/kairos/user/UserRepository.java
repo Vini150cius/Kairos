@@ -1,7 +1,12 @@
-package com.vinicius_porto.kairos.person;
+package com.vinicius_porto.kairos.user;
+
+import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-// JpaRepository já entrega os métodos básicos de CRUD prontos
-public interface PersonRepository extends JpaRepository<Person, Long> {
+public interface UserRepository extends JpaRepository<User, UUID> {
+    Optional<User> findByEmail(String email);
+
+    Optional<User> findByProviderId(String providerId);
 }

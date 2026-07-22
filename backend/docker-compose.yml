@@ -11,11 +11,24 @@ services:
     volumes:
       - kairos-db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kairos -d kairos"]
+      test: [ "CMD-SHELL", "pg_isready -U kairos -d kairos" ]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 30s
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: kairos-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8081:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
 
   app:
     build: .
@@ -28,7 +41,8 @@ services:
       SPRING_DATASOURCE_USERNAME: kairos
       SPRING_DATASOURCE_PASSWORD: kairos123
     ports:
-      - "8080:8080"
+      - "8082:8080"
 
 volumes:
   kairos-db-data:
+  pgadmin_data:

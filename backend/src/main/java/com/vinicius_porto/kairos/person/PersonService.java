@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-// Camada de regra de negócio, fica entre o Controller e o Repository
 @Service
 public class PersonService {
 
@@ -19,8 +18,7 @@ public class PersonService {
     }
 
     public Person findById(Long id) {
-        return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Person not found with id: " + id));
+        return repository.findById(id).orElseThrow(() -> new RuntimeException("Person not found with id: " + id));
     }
 
     public Person save(Person person) {

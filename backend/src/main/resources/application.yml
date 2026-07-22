@@ -10,7 +10,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate   # quem cria/altera as tabelas é o Flyway, não o Hibernate
+      ddl-auto: validate
     show-sql: true
     properties:
       hibernate:
